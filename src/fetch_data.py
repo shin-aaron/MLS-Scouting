@@ -19,7 +19,7 @@ for season in SEASONS:
     ga.to_json(RAW / f"goals_added_{season}.json", orient="records")
 
     # TODO 2: fetch xGoals into `xg`, add a season column, save as CSV
-    xg = asa.get_player_xgoals(leagues='mls', season_name = season).to_pandas()
+    xg = asa.get_player_xgoals(leagues='mls', season_name = season, split_by_teams=True).to_pandas()
     xg['season'] = season
     xg.to_csv(RAW / f"xg_{season}.csv", index=False)
 
