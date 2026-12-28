@@ -1,4 +1,7 @@
-SELECT player_name, team_id, season, position, minutes,
+DROP VIEW IF EXISTS player_percentiles;
+CREATE VIEW player_percentiles AS
+
+SELECT player_id, player_name, team_id, season, position, minutes,
        guaranteed_compensation, g_plus_per90,
        PERCENT_RANK() OVER (
            PARTITION BY season, position ORDER BY g_plus_per90) AS perf_pct,
