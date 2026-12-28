@@ -11,6 +11,7 @@ Performance is measured with **goals added (g+)**, American Soccer Analysis's es
 - **Five leads held up across two seasons.** Of the top 10 affordable candidates at those positions, five also ranked above the 70th percentile in 2025.
 - **Past performance helps predict the next season, modestly.** A linear regression had 14% lower error than guessing each position's average, and 9% lower than assuming a player repeats last season.
 
+![Chicago Fire 2026 by position](report/position_strength.png)
 ![Pay vs. performance, MLS 2026](report/pay_vs_performance.png)
 
 ## Players worth scouting
@@ -69,6 +70,7 @@ src/build_db.py            build the SQLite database
 src/analysis.py            position ranking, shortlist, consistency check
 src/predict.py             next-season prediction test
 src/pay_vs_performance.py  correlations and chart
+src/position_chart.py      position strength chart
 sql/                       schema and analysis queries
 report/                    charts
 ```
@@ -84,6 +86,7 @@ python src/build_db.py
 python src/analysis.py
 python src/predict.py
 python src/pay_vs_performance.py
+python src/position_chart.py
 ```
 
 The source data can be updated over time, so a fresh download may give slightly different numbers.
