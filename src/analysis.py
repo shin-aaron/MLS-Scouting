@@ -22,4 +22,8 @@ show(Path("sql/03_position_strength.sql").read_text())
 show("SELECT * FROM shortlist")
 show(Path("sql/05_consistency.sql").read_text())
 
+pairs = pd.read_sql(Path("sql/06_pairs.sql").read_text(), conn)
+print(pairs.shape)
+print(pairs["season"].value_counts())
+
 conn.close()
