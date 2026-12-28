@@ -29,4 +29,7 @@ conn.executescript(Path("sql/02_percentiles.sql").read_text())
 positions = pd.read_sql(Path("sql/03_position_strength.sql").read_text(), conn)
 print(positions.to_string())
 
+shortlist = pd.read_sql(Path("sql/04_shortlist.sql").read_text(), conn)
+print(shortlist.to_string())
+
 conn.close()
